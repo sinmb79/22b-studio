@@ -1,13 +1,131 @@
 {
-  "last_node_id": 0,
-  "last_link_id": 0,
-  "nodes": [],
-  "links": [],
-  "groups": [],
-  "config": {},
-  "extra": {
-    "name": "ghibli-background",
-    "placeholder": true,
-    "description": "ComfyUI workflow placeholder for background concept generation."
+  "description": "22B Studio MVP background concept workflow for /api/prompt. Generates wide Ghibli environment art without characters.",
+  "endpoint": "http://localhost:8188/api/prompt",
+  "client_id": "22b-studio",
+  "prompt": {
+    "1": {
+      "inputs": {
+        "ckpt_name": "animagineXL_v31.safetensors"
+      },
+      "class_type": "CheckpointLoaderSimple",
+      "_meta": {
+        "title": "CheckpointLoader"
+      }
+    },
+    "2": {
+      "inputs": {
+        "lora_name": "ghibli-style.safetensors",
+        "strength_model": 0.85,
+        "strength_clip": 0.85,
+        "model": [
+          "1",
+          0
+        ],
+        "clip": [
+          "1",
+          1
+        ]
+      },
+      "class_type": "LoraLoader",
+      "_meta": {
+        "title": "LoraLoader"
+      }
+    },
+    "3": {
+      "inputs": {
+        "text": "Studio Ghibli background art, {{location_description}}, no characters, detailed environment, watercolor texture, natural lighting, {{time_of_day}}, Miyazaki landscape",
+        "clip": [
+          "2",
+          1
+        ]
+      },
+      "class_type": "CLIPTextEncode",
+      "_meta": {
+        "title": "CLIPTextEncode Positive"
+      }
+    },
+    "4": {
+      "inputs": {
+        "text": "characters, people, person, text, watermark, low quality",
+        "clip": [
+          "2",
+          1
+        ]
+      },
+      "class_type": "CLIPTextEncode",
+      "_meta": {
+        "title": "CLIPTextEncode Negative"
+      }
+    },
+    "5": {
+      "inputs": {
+        "width": 1536,
+        "height": 1024,
+        "batch_size": 1
+      },
+      "class_type": "EmptyLatentImage",
+      "_meta": {
+        "title": "EmptyLatentImage"
+      }
+    },
+    "6": {
+      "inputs": {
+        "seed": "{{seed}}",
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler_name": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1,
+        "model": [
+          "2",
+          0
+        ],
+        "positive": [
+          "3",
+          0
+        ],
+        "negative": [
+          "4",
+          0
+        ],
+        "latent_image": [
+          "5",
+          0
+        ]
+      },
+      "class_type": "KSampler",
+      "_meta": {
+        "title": "KSampler"
+      }
+    },
+    "7": {
+      "inputs": {
+        "samples": [
+          "6",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      },
+      "class_type": "VAEDecode",
+      "_meta": {
+        "title": "VAEDecode"
+      }
+    },
+    "8": {
+      "inputs": {
+        "filename_prefix": "bg_{{location_id}}_{{time}}",
+        "images": [
+          "7",
+          0
+        ]
+      },
+      "class_type": "SaveImage",
+      "_meta": {
+        "title": "SaveImage"
+      }
+    }
   }
 }

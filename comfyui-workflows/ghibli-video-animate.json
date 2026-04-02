@@ -1,13 +1,36 @@
 {
-  "last_node_id": 0,
-  "last_link_id": 0,
-  "nodes": [],
-  "links": [],
-  "groups": [],
-  "config": {},
-  "extra": {
-    "name": "ghibli-video-animate",
-    "placeholder": true,
-    "description": "ComfyUI workflow placeholder for image-to-video animation."
+  "description": "22B Studio MVP placeholder for video animation. AnimateDiff or Wan 2.2 is not wired yet; use the ffmpeg fallback command from n8n Execute Command nodes.",
+  "endpoint": "http://localhost:8188/api/prompt",
+  "client_id": "22b-studio",
+  "placeholder": true,
+  "ffmpeg_fallback_command": "ffmpeg -loop 1 -i panel_{{scene_id}}.png -filter_complex \"zoompan=z='min(zoom+0.001,1.5)':d=150:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920\" -t 5 -pix_fmt yuv420p -c:v libx264 clip_{{scene_id}}.mp4",
+  "notes": [
+    "Replace this placeholder with AnimateDiff or Wan 2.2 once the model stack and custom nodes are confirmed.",
+    "Until then, keep video generation in n8n via FFmpeg Ken Burns effects."
+  ],
+  "prompt": {
+    "1": {
+      "inputs": {
+        "image": "{{panel_image_path}}",
+        "upload": "image"
+      },
+      "class_type": "LoadImage",
+      "_meta": {
+        "title": "LoadImage Panel"
+      }
+    },
+    "2": {
+      "inputs": {
+        "filename_prefix": "video_placeholder_{{scene_id}}",
+        "images": [
+          "1",
+          0
+        ]
+      },
+      "class_type": "SaveImage",
+      "_meta": {
+        "title": "SaveImage Placeholder"
+      }
+    }
   }
 }
