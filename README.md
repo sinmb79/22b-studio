@@ -1,51 +1,44 @@
 # 22B Studio
 
-Ghibli-style animation pipeline managed by n8n from a single scenario.
+지브리 스타일 애니메이션을 시나리오 하나로 제작하는 n8n 기반 파이프라인.
 
-## What Is This?
+## 이게 뭔가요?
 
-When you provide a scenario, the pipeline produces Ghibli-style outputs in this order:
-1. Mood board
-2. Character sheet
-3. Background concepts
-4. Sketch storyboard
-5. Full renders
-6. Video clips
-7. Upscale and final assembly
+시나리오를 넣으면, 지브리 스타일로:
+1. 이미지 보드
+2. 캐릭터 시트
+3. 배경
+4. 스케치
+5. 풀 렌더
+6. 영상
+7. 업스케일
+8. 완성
 
-n8n manages the full flow, ComfyUI generates the visuals, and a human reviewer approves each stage before moving on.
+n8n이 전체 과정을 관리하고, ComfyUI가 그림을 그리고, 사람(당신)이 매 단계를 검수합니다.
 
-## Principles
+## 필요한 것
 
-- `22B Studio MVP = n8n-first, Ghibli-only`
-- No standalone program
-- No CLI
-- No `src/` directory
-- Deliverables are workflow JSON, prompt templates, reference assets, and docs
-
-## Required Components
-
-- n8n (`http://localhost:5678`)
-- ComfyUI (`http://localhost:8188`) with SDXL and a Ghibli LoRA
+- n8n (`localhost:5678`)
+- ComfyUI (`localhost:8188`) + SDXL + 지브리 LoRA
 - FFmpeg
 - Real-ESRGAN
-- GPU with 12GB+ VRAM recommended
+- GPU: VRAM 12GB+ 권장
 
-## Getting Started
+## 시작하기
 
-- Korean guide: [docs/getting-started-ko.md](docs/getting-started-ko.md)
-- English guide: [docs/getting-started-en.md](docs/getting-started-en.md)
-- Reuse map: [SOURCE-MAP.md](SOURCE-MAP.md)
+- [docs/getting-started-ko.md](docs/getting-started-ko.md)
+- [SOURCE-MAP.md](SOURCE-MAP.md)
+- [docs/getting-started-en.md](docs/getting-started-en.md)
 
-## Repository Layout
+## 이 레포에 들어있는 것
 
-- `n8n-workflows/` for orchestration workflows
-- `comfyui-workflows/` for image and video generation graphs
-- `prompts/ghibli/` for prompt templates
-- `quality/` for gold-standard references and prompt test results
-- `docs/` for setup and pipeline documentation
+- `n8n-workflows/` — n8n 워크플로우 JSON
+- `comfyui-workflows/` — ComfyUI 워크플로우 JSON
+- `prompts/ghibli/` — 지브리 프롬프트 템플릿
+- `quality/` — Gold Standard와 테스트 결과 기록용 디렉토리
+- `docs/` — 설치 및 운영 문서
 
-## License
+## 라이선스
 
 MIT
 
