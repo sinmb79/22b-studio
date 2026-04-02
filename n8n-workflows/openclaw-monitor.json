@@ -1,0 +1,15 @@
+{
+  "name": "22B Studio — OpenClaw Monitor",
+  "nodes": [],
+  "connections": {},
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "placeholder": true,
+    "description": "n8n placeholder workflow for OpenClaw health checks."
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "placeholder-openclaw-monitor",
+  "tags": []
+}

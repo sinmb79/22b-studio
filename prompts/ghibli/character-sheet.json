@@ -1,0 +1,53 @@
+{
+  "style": "ghibli",
+  "sheet_types": {
+    "front": {
+      "positive": "Studio Ghibli anime style, front-facing character sheet, {character_description}, clean neutral background, model sheet proportions, hand-painted feel",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed",
+      "params": {
+        "steps": 24,
+        "cfg": 6.5,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "side": {
+      "positive": "Studio Ghibli anime style, side-view character sheet, {character_description}, clean neutral background, model sheet proportions, hand-painted feel",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed",
+      "params": {
+        "steps": 24,
+        "cfg": 6.5,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "full_body": {
+      "positive": "Studio Ghibli anime style, full-body character sheet, {character_description}, neutral background, complete costume view, model sheet proportions",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed",
+      "params": {
+        "steps": 24,
+        "cfg": 6.5,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "expression": {
+      "positive": "Studio Ghibli anime style, expression sheet, {character_description}, multiple facial expressions, clean neutral background, animation model sheet layout",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed",
+      "params": {
+        "steps": 24,
+        "cfg": 6.5,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    }
+  }
+}

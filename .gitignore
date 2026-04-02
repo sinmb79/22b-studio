@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+token.json
+node_modules/
+dist/
+outputs/
+data/
+logs/
+venv/
+__pycache__/
+*.pyc
+*.log

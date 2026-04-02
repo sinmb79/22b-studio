@@ -1,0 +1,13 @@
+{
+  "last_node_id": 0,
+  "last_link_id": 0,
+  "nodes": [],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "name": "ghibli-mood-board",
+    "placeholder": true,
+    "description": "ComfyUI workflow placeholder for mood board generation."
+  }
+}

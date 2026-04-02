@@ -1,0 +1,15 @@
+{
+  "name": "22B Studio — blog-writer Reuse Flow",
+  "nodes": [],
+  "connections": {},
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "placeholder": true,
+    "description": "n8n wrapper flow for publish and alert reuse through blog-writer assets."
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "placeholder-blog-writer",
+  "tags": []
+}

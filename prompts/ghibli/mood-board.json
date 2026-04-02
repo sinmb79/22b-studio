@@ -1,0 +1,65 @@
+{
+  "style": "ghibli",
+  "scene_types": {
+    "indoor": {
+      "positive": "Studio Ghibli anime style, {scene_description}, emotional concept art, interior atmosphere board, watercolor textures, cinematic composition, {character_description}",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed",
+      "params": {
+        "steps": 20,
+        "cfg": 6.0,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "outdoor": {
+      "positive": "Studio Ghibli anime style, {scene_description}, outdoor mood board, lush nature, atmospheric sky, watercolor textures, cinematic lighting, {character_description}",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed",
+      "params": {
+        "steps": 20,
+        "cfg": 6.0,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "closeup": {
+      "positive": "Studio Ghibli anime style, {scene_description}, close-up mood board, expressive emotion, painterly detail, cinematic framing, {character_description}",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed",
+      "params": {
+        "steps": 20,
+        "cfg": 6.0,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "wide": {
+      "positive": "Studio Ghibli anime style, {scene_description}, wide mood board, expansive environment, layered depth, painterly composition, {character_description}",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed",
+      "params": {
+        "steps": 20,
+        "cfg": 6.0,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "action": {
+      "positive": "Studio Ghibli anime style, {scene_description}, action mood board, dynamic energy, cinematic framing, painterly motion cues, {character_description}",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed",
+      "params": {
+        "steps": 20,
+        "cfg": 6.0,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    }
+  }
+}

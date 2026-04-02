@@ -1,0 +1,65 @@
+{
+  "style": "ghibli",
+  "scene_types": {
+    "indoor": {
+      "positive": "Studio Ghibli anime style, background concept art, {scene_description}, rich interior detail, watercolor textures, warm light, no character",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed, character",
+      "params": {
+        "steps": 24,
+        "cfg": 6.5,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "outdoor": {
+      "positive": "Studio Ghibli anime style, background concept art, {scene_description}, natural environment, sky and foliage detail, watercolor landscape, no character",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed, character",
+      "params": {
+        "steps": 24,
+        "cfg": 6.5,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "closeup": {
+      "positive": "Studio Ghibli anime style, environmental detail background concept, {scene_description}, intimate framing, painterly texture, no character",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed, character",
+      "params": {
+        "steps": 24,
+        "cfg": 6.5,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "wide": {
+      "positive": "Studio Ghibli anime style, panoramic background concept, {scene_description}, deep atmosphere, scenic landscape, layered depth, no character",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed, character",
+      "params": {
+        "steps": 24,
+        "cfg": 6.5,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "action": {
+      "positive": "Studio Ghibli anime style, action-ready background concept, {scene_description}, readable space for motion, cinematic composition, no character",
+      "negative": "3d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed, character",
+      "params": {
+        "steps": 24,
+        "cfg": 6.5,
+        "resolution": "1024x1536",
+        "sampler": "dpm++_2m_karras"
+      },
+      "tested": false,
+      "test_score": null
+    }
+  }
+}

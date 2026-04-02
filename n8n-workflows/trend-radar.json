@@ -1,0 +1,15 @@
+{
+  "name": "22B Studio — trend-radar Flow",
+  "nodes": [],
+  "connections": {},
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "placeholder": true,
+    "description": "n8n placeholder workflow for trend collection and digest generation."
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "placeholder-trend-radar",
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "name": "22B Studio — Ghibli MVP",
+  "nodes": [],
+  "connections": {},
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "placeholder": true,
+    "description": "Main n8n pipeline for the Ghibli-only MVP."
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "placeholder-22b-studio-ghibli",
+  "tags": []
+}

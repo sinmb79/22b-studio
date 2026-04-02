@@ -1,0 +1,65 @@
+{
+  "style": "ghibli",
+  "scene_types": {
+    "indoor": {
+      "positive": "Animate the panel in gentle Studio Ghibli style, subtle camera push-in, soft character movement, atmospheric motion, {scene_description}",
+      "negative": "jitter, flicker, broken anatomy, warping, horror, dark artifacts, text, watermark",
+      "params": {
+        "duration_sec": 4,
+        "motion_strength": 0.45,
+        "camera_move": "push_in",
+        "fps": 24
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "outdoor": {
+      "positive": "Animate the panel in gentle Studio Ghibli style, natural wind movement, drifting clouds, subtle parallax, {scene_description}",
+      "negative": "jitter, flicker, broken anatomy, warping, horror, dark artifacts, text, watermark",
+      "params": {
+        "duration_sec": 4,
+        "motion_strength": 0.5,
+        "camera_move": "pan",
+        "fps": 24
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "closeup": {
+      "positive": "Animate the panel in gentle Studio Ghibli style, subtle facial motion, breathing, eye movement, close-up emphasis, {scene_description}",
+      "negative": "jitter, flicker, broken anatomy, warping, horror, dark artifacts, text, watermark",
+      "params": {
+        "duration_sec": 4,
+        "motion_strength": 0.35,
+        "camera_move": "hold",
+        "fps": 24
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "wide": {
+      "positive": "Animate the panel in gentle Studio Ghibli style, layered parallax, scenic depth, slow cinematic drift, {scene_description}",
+      "negative": "jitter, flicker, broken anatomy, warping, horror, dark artifacts, text, watermark",
+      "params": {
+        "duration_sec": 5,
+        "motion_strength": 0.5,
+        "camera_move": "drift",
+        "fps": 24
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "action": {
+      "positive": "Animate the panel in gentle Studio Ghibli style, readable action motion, cinematic follow-through, controlled energy, {scene_description}",
+      "negative": "jitter, flicker, broken anatomy, warping, horror, dark artifacts, text, watermark",
+      "params": {
+        "duration_sec": 4,
+        "motion_strength": 0.6,
+        "camera_move": "follow",
+        "fps": 24
+      },
+      "tested": false,
+      "test_score": null
+    }
+  }
+}

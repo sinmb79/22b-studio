@@ -1,0 +1,13 @@
+{
+  "style": "ghibli",
+  "common_negative": "3d, realistic, photograph, dark, horror, nsfw, low quality, blurry, text, watermark, deformed, duplicated limbs, bad hands",
+  "scene_overrides": {
+    "indoor": "",
+    "outdoor": "",
+    "closeup": "",
+    "wide": "",
+    "action": ""
+  },
+  "tested": false,
+  "test_score": null
+}

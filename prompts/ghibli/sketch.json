@@ -1,0 +1,65 @@
+{
+  "style": "ghibli",
+  "scene_types": {
+    "indoor": {
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, clear composition, gesture-focused pose, {character_description}",
+      "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
+      "params": {
+        "steps": 8,
+        "cfg": 3.0,
+        "resolution": "512x768",
+        "sampler": "euler_a"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "outdoor": {
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, readable landscape, gesture-focused pose, {character_description}",
+      "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
+      "params": {
+        "steps": 8,
+        "cfg": 3.0,
+        "resolution": "512x768",
+        "sampler": "euler_a"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "closeup": {
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, expressive close-up, clean lines, {character_description}",
+      "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
+      "params": {
+        "steps": 8,
+        "cfg": 3.0,
+        "resolution": "512x768",
+        "sampler": "euler_a"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "wide": {
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, wide shot, environment readability, {character_description}",
+      "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
+      "params": {
+        "steps": 8,
+        "cfg": 3.0,
+        "resolution": "512x768",
+        "sampler": "euler_a"
+      },
+      "tested": false,
+      "test_score": null
+    },
+    "action": {
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, dynamic pose, strong motion direction, {character_description}",
+      "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
+      "params": {
+        "steps": 8,
+        "cfg": 3.0,
+        "resolution": "512x768",
+        "sampler": "euler_a"
+      },
+      "tested": false,
+      "test_score": null
+    }
+  }
+}
