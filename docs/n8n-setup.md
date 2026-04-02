@@ -1,45 +1,83 @@
-# n8n and ComfyUI Setup Notes
+# 22B Studio n8n Setup
 
-## Local Endpoints
+## Ownership model
 
-- n8n: `http://localhost:5678`
-- ComfyUI: `http://localhost:8188`
+22B Studio owns the workflow JSON files in this repository.
 
-## Integration Model
+- Workflow source: `n8n-workflows/`
+- Local runtime scripts: `n8n/`
+- Runtime data: `n8n/.n8n/` and `n8n/.cache/`
 
-n8n is the control plane.
+## Preferred runtime: Docker
 
-- Use HTTP Request nodes for ComfyUI prompt submission.
-- Use Function nodes for scenario parsing, prompt assembly, and retry logic.
-- Use Execute Command nodes for FFmpeg, Real-ESRGAN, MediaForge CLI, and blog-writer CLI integration.
-- Use Wait nodes for review checkpoints.
+Start Docker n8n:
 
-## Expected File Roles
-
-- `n8n-workflows/22b-studio-ghibli.json`: main orchestration flow
-- `n8n-workflows/blog-writer.json`: publish and alert reuse flow
-- `n8n-workflows/trend-radar.json`: trend collection support flow
-- `comfyui-workflows/*.json`: generation graph placeholders
-- `prompts/ghibli/*.json`: prompt templates referenced by n8n Function nodes
-
-## ComfyUI API Pattern
-
-Typical n8n HTTP Request target:
-
-```json
-{
-  "method": "POST",
-  "url": "http://localhost:8188/prompt"
-}
+```powershell
+powershell -ExecutionPolicy Bypass -File .\n8n\start-docker-n8n.ps1
 ```
 
-The request body should load a stored ComfyUI workflow template, replace prompt text and generation parameters, and submit the resulting graph.
+Stop Docker n8n:
 
-## Review Gate Pattern
+```powershell
+powershell -ExecutionPolicy Bypass -File .\n8n\stop-docker-n8n.ps1
+```
 
-Each major stage should:
+Import workflows into Docker n8n:
 
-1. Generate output
-2. Save result metadata
-3. Pause on a Wait node
-4. Continue on approval or branch into a retry loop
+```powershell
+powershell -ExecutionPolicy Bypass -File .\n8n\import-docker-workflows.ps1
+```
+
+Local endpoint:
+
+- n8n: `http://127.0.0.1:5678`
+
+Container-to-host endpoints:
+
+- OpenClaw health: `http://host.docker.internal:4318/health`
+- ComfyUI: `http://host.docker.internal:8188`
+- MediaForge dashboard: `http://host.docker.internal:3000`
+
+## Legacy host-run option
+
+If Docker is unavailable, you can still use the Windows-host setup:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\n8n\setup-22b-studio.ps1
+```
+
+## OpenClaw connection
+
+`n8n-workflows/openclaw-monitor.json` can poll OpenClaw from Docker by using `OPENCLAW_HEALTH_URL`.
+
+However, Docker n8n cannot directly execute host PowerShell restart scripts from `Execute Command`.
+For Docker mode, keep OpenClaw monitoring for health visibility first, and move restart behavior to an HTTP bridge later.
+
+## Narrative payload handoff
+
+`n8n-workflows/22b-studio-ghibli.json` now assumes an upstream `narrative_payload` from Shorts-engine.
+
+Expected payload fields:
+
+- `studio_id`
+- `scene_archetype`
+- `philosophy_note`
+- `emotional_texture`
+- `narrative_checks`
+- `key_prop`
+- `key_silence_sec`
+- `beats`
+
+For local manual testing, the workflow still provides a Ghibli default payload when no upstream input exists.
+
+## Environment variables
+
+Use `n8n/.env.example` as the host-run reference on this machine.
+
+Important values:
+
+- `COMFYUI_URL`
+- `OPENCLAW_HEALTH_URL`
+- `MEDIAFORGE_PATH`
+- `MEDIAFORGE_DASHBOARD_URL`
+- `OPENCLAW_START_COMMAND`

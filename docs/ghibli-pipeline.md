@@ -6,10 +6,27 @@
 - Ghibli-only style
 - Human review at every major checkpoint
 - MediaForge and ComfyUI as execution backends
+- Shorts-engine owns the narrative payload and 22b-studio consumes it
+
+## Narrative Payload Contract
+
+The Ghibli workflow accepts a `narrative_payload` object with these fields:
+
+- `studio_id`
+- `scene_archetype`
+- `philosophy_note`
+- `emotional_texture`
+- `narrative_checks`
+- `key_prop`
+- `key_silence_sec`
+- `beats`
+
+22b-studio does not decide the story philosophy on its own. It translates this payload into stage-specific prompt hints, review context, and final handoff metadata.
 
 ## Ten Steps
 
 1. Scenario input
+   The upstream source of truth is the Shorts-engine narrative payload.
 2. Mood board generation and review
 3. Character sheet generation and review
 4. Background concept generation and review
@@ -23,6 +40,7 @@
 ## Review Gate Intent
 
 - Mood board validates atmosphere.
+- Mood board also validates whether the scene archetype and philosophy note feel right visually.
 - Character sheet validates identity consistency.
 - Background validates environment and color direction.
 - Sketch validates layout, shot design, and emotional readability.

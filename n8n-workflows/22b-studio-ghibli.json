@@ -1,15 +1,424 @@
-{
-  "name": "22B Studio — Ghibli MVP",
-  "nodes": [],
-  "connections": {},
-  "pinData": {},
-  "meta": {
-    "templateCredsSetupCompleted": false,
-    "placeholder": true,
-    "description": "Main n8n pipeline for the Ghibli-only MVP."
-  },
-  "active": false,
-  "settings": {},
-  "versionId": "placeholder-22b-studio-ghibli",
-  "tags": []
+﻿{
+    "name":  "22B Studio - Ghibli Pipeline",
+    "nodes":  [
+                  {
+                      "parameters":  {
+
+                                     },
+                      "id":  "manual-trigger",
+                      "name":  "Manual Trigger",
+                      "type":  "n8n-nodes-base.manualTrigger",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -1740,
+                                       260
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const input = $input.first()?.json ?? {};\nconst defaultNarrative = {\n  studio_id: \u0027ghibli\u0027,\n  scene_archetype: \u0027낯선 존재와의 첫 만남\u0027,\n  philosophy_note: \u0027두려움이 천천히 경이로움으로 바뀌는 과정\u0027,\n  emotional_texture: {\n    tension: 0.6,\n    wonder: 0.8,\n    warmth: 0.2,\n    silence: 0.5,\n  },\n  narrative_checks: {\n    contrast: true,\n    specificity: true,\n    subtext: true,\n    forbidden_clear: true,\n  },\n  key_prop: \u0027wind-worn satchel\u0027,\n  key_silence_sec: 3,\n  beats: [\n    {\n      beat_id: \u0027beat_1\u0027,\n      label: \u0027first encounter\u0027,\n      scene: \u0027A young traveler notices a strange forest spirit waiting beside the path at sunrise.\u0027,\n      subtext: \u0027Fear slows down long enough to become wonder.\u0027,\n      emotional_texture: {\n        tension: 0.6,\n        wonder: 0.8,\n        warmth: 0.2,\n        silence: 0.5,\n      },\n      philosophy_note: \u0027두려움이 천천히 경이로움으로 바뀌는 과정\u0027,\n    },\n  ],\n};\nconst narrative = input.narrative_payload \u0026\u0026 typeof input.narrative_payload === \u0027object\u0027\n  ? input.narrative_payload\n  : defaultNarrative;\nconst emotionalTexture = narrative.emotional_texture || defaultNarrative.emotional_texture;\nconst emotionalHints = [];\nif ((emotionalTexture.wonder ?? 0) \u003e= 0.7) emotionalHints.push(\u0027gentle awe and discovery\u0027);\nif ((emotionalTexture.tension ?? 0) \u003e= 0.55) emotionalHints.push(\u0027held breath before movement\u0027);\nif ((emotionalTexture.warmth ?? 0) \u003e= 0.45) emotionalHints.push(\u0027warmth returning slowly\u0027);\nif ((emotionalTexture.silence ?? 0) \u003e= 0.45) emotionalHints.push(\u0027meaningful quiet air\u0027);\nconst emotionalHint = emotionalHints.join(\u0027, \u0027) || \u0027quiet emotional shift\u0027;\nconst firstBeat = Array.isArray(narrative.beats) \u0026\u0026 narrative.beats.length \u003e 0 ? narrative.beats[0] : null;\nreturn [{\n  json: {\n    ...input,\n    project_id: input.project_id || \u002722b-ghibli-demo-001\u0027,\n    scene_id: input.scene_id || \u0027scene-001\u0027,\n    scene_type: input.scene_type || \u0027outdoor\u0027,\n    scene_description: input.scene_description || firstBeat?.scene || \u0027A young traveler stands on a windy hill overlooking a small valley town at sunrise.\u0027,\n    character_description: input.character_description || \u0027A 12-year-old traveler with a blue cloak, short dark hair, and a small leather satchel.\u0027,\n    camera_angle: input.camera_angle || \u0027medium wide shot\u0027,\n    lighting: input.lighting || \u0027soft golden sunrise light\u0027,\n    negative_prompt: input.negative_prompt || \u00273d, realistic, photograph, dark, horror, nsfw, low quality, blurry, text, watermark, deformed\u0027,\n    seed_base: Number(input.seed_base || 42000),\n    stage_index: Number(input.stage_index || 0),\n    stages: Array.isArray(input.stages) \u0026\u0026 input.stages.length \u003e 0\n      ? input.stages\n      : [\u0027mood_board\u0027, \u0027character_sheet\u0027, \u0027background\u0027, \u0027sketch\u0027, \u0027full_render\u0027],\n    approved_stages: Array.isArray(input.approved_stages) ? input.approved_stages : [],\n    retry_counts: input.retry_counts \u0026\u0026 typeof input.retry_counts === \u0027object\u0027 ? input.retry_counts : {},\n    comfyui_base_url: input.comfyui_base_url || \u0027http://host.docker.internal:8188\u0027,\n    openclaw_health_url: input.openclaw_health_url || \u0027http://host.docker.internal:4318/health\u0027,\n    mediaforge_dashboard_url: input.mediaforge_dashboard_url || \u0027http://host.docker.internal:3000\u0027,\n    narrative_payload: narrative,\n    studio_id: narrative.studio_id || \u0027ghibli\u0027,\n    scene_archetype: narrative.scene_archetype || defaultNarrative.scene_archetype,\n    philosophy_note: narrative.philosophy_note || defaultNarrative.philosophy_note,\n    emotional_texture: emotionalTexture,\n    emotional_hint: emotionalHint,\n    narrative_checks: narrative.narrative_checks || defaultNarrative.narrative_checks,\n    key_prop: narrative.key_prop || defaultNarrative.key_prop,\n    key_silence_sec: Number(narrative.key_silence_sec || defaultNarrative.key_silence_sec),\n    beats: Array.isArray(narrative.beats) \u0026\u0026 narrative.beats.length \u003e 0 ? narrative.beats : defaultNarrative.beats,\n  },\n}];"
+                                     },
+                      "id":  "initialize-context",
+                      "name":  "Initialize Pipeline Context",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -1500,
+                                       260
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const input = $input.first().json; const openclawResponse = await fetch(input.openclaw_health_url); if (!openclawResponse.ok) throw new Error(\u0027OpenClaw health check failed with status \u0027 + openclawResponse.status); const openclaw = await openclawResponse.json(); if (![\u0027ok\u0027, \u0027ready\u0027].includes(openclaw.status)) throw new Error(\u0027OpenClaw is not healthy: \u0027 + JSON.stringify(openclaw)); const comfyResponse = await fetch(input.comfyui_base_url + \u0027/system_stats\u0027); if (!comfyResponse.ok) throw new Error(\u0027ComfyUI system_stats failed with status \u0027 + comfyResponse.status); const comfy = await comfyResponse.json(); return [{ json: { ...input, openclaw_status: openclaw.status, openclaw_root_dir: openclaw.root_dir || null, comfyui_checked: true, comfyui_devices: comfy.devices || [] } }];"
+                                     },
+                      "id":  "validate-backends",
+                      "name":  "Validate Backends",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -1260,
+                                       260
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const input = $input.first().json;\nconst stage = input.stages[input.stage_index];\nif (!stage) {\n  return [{ json: input }];\n}\nconst sleep = (ms) =\u003e new Promise((resolve) =\u003e setTimeout(resolve, ms));\nconst fillTemplate = (template, values) =\u003e template.replace(/\\{(\\w+)\\}/g, (_, key) =\u003e values[key] ?? \u0027\u0027);\nconst sceneTemplates = {\n  mood_board: {\n    indoor: \u0027Studio Ghibli anime style, {scene_description}, {scene_archetype}, {philosophy_note}, emotional concept art, {emotional_hint}, interior atmosphere board, key prop {key_prop}, watercolor textures, cinematic composition, {character_description}\u0027,\n    outdoor: \u0027Studio Ghibli anime style, {scene_description}, {scene_archetype}, {philosophy_note}, outdoor mood board, lush nature, atmospheric sky, {emotional_hint}, key prop {key_prop}, watercolor textures, cinematic lighting, {character_description}\u0027,\n    closeup: \u0027Studio Ghibli anime style, {scene_description}, close-up mood board, {scene_archetype}, {philosophy_note}, expressive emotion, painterly detail, {emotional_hint}, key prop {key_prop}, {character_description}\u0027,\n    wide: \u0027Studio Ghibli anime style, {scene_description}, wide mood board, {scene_archetype}, {philosophy_note}, expansive environment, layered depth, {emotional_hint}, key prop {key_prop}, painterly composition, {character_description}\u0027,\n    action: \u0027Studio Ghibli anime style, {scene_description}, action mood board, {scene_archetype}, {philosophy_note}, dynamic energy, {emotional_hint}, key prop {key_prop}, cinematic framing, {character_description}\u0027,\n  },\n  background: {\n    indoor: \u0027Studio Ghibli anime style, background concept art, {scene_description}, {scene_archetype}, {philosophy_note}, rich interior detail, {emotional_hint}, key prop {key_prop} present in environment, watercolor textures, warm light, no character\u0027,\n    outdoor: \u0027Studio Ghibli anime style, background concept art, {scene_description}, {scene_archetype}, {philosophy_note}, natural environment, sky and foliage detail, {emotional_hint}, key prop {key_prop} present in environment, watercolor landscape, no character\u0027,\n    closeup: \u0027Studio Ghibli anime style, environmental detail background concept, {scene_description}, {scene_archetype}, {philosophy_note}, intimate framing, {emotional_hint}, key prop {key_prop}, painterly texture, no character\u0027,\n    wide: \u0027Studio Ghibli anime style, panoramic background concept, {scene_description}, {scene_archetype}, {philosophy_note}, deep atmosphere, scenic landscape, {emotional_hint}, key prop {key_prop}, layered depth, no character\u0027,\n    action: \u0027Studio Ghibli anime style, action-ready background concept, {scene_description}, {scene_archetype}, {philosophy_note}, readable space for motion, {emotional_hint}, key prop {key_prop}, cinematic composition, no character\u0027,\n  },\n  sketch: {\n    indoor: \u0027simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, clear composition, key prop {key_prop}, hold for {key_silence_sec} seconds, gesture-focused pose, {character_description}\u0027,\n    outdoor: \u0027simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, readable landscape, key prop {key_prop}, hold for {key_silence_sec} seconds, gesture-focused pose, {character_description}\u0027,\n    closeup: \u0027simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, expressive close-up, key prop {key_prop}, hold for {key_silence_sec} seconds, clean lines, {character_description}\u0027,\n    wide: \u0027simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, wide shot, key prop {key_prop}, hold for {key_silence_sec} seconds, environment readability, {character_description}\u0027,\n    action: \u0027simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, dynamic pose, key prop {key_prop}, hold for {key_silence_sec} seconds, strong motion direction, {character_description}\u0027,\n  },\n};\nconst buildPrompt = (positive, negative, width, height, steps, cfg, samplerName, scheduler, prefix, loraStrength, seed) =\u003e ({\n  \u00271\u0027: { inputs: { ckpt_name: \u0027animagineXL_v31.safetensors\u0027 }, class_type: \u0027CheckpointLoaderSimple\u0027, _meta: { title: \u0027CheckpointLoader\u0027 } },\n  \u00272\u0027: { inputs: { lora_name: \u0027ghibli-style.safetensors\u0027, strength_model: loraStrength, strength_clip: loraStrength, model: [\u00271\u0027, 0], clip: [\u00271\u0027, 1] }, class_type: \u0027LoraLoader\u0027, _meta: { title: \u0027LoraLoader\u0027 } },\n  \u00273\u0027: { inputs: { text: positive, clip: [\u00272\u0027, 1] }, class_type: \u0027CLIPTextEncode\u0027, _meta: { title: \u0027CLIPTextEncode Positive\u0027 } },\n  \u00274\u0027: { inputs: { text: negative, clip: [\u00272\u0027, 1] }, class_type: \u0027CLIPTextEncode\u0027, _meta: { title: \u0027CLIPTextEncode Negative\u0027 } },\n  \u00275\u0027: { inputs: { width, height, batch_size: 1 }, class_type: \u0027EmptyLatentImage\u0027, _meta: { title: \u0027EmptyLatentImage\u0027 } },\n  \u00276\u0027: { inputs: { seed, steps, cfg, sampler_name: samplerName, scheduler, denoise: 1, model: [\u00272\u0027, 0], positive: [\u00273\u0027, 0], negative: [\u00274\u0027, 0], latent_image: [\u00275\u0027, 0] }, class_type: \u0027KSampler\u0027, _meta: { title: \u0027KSampler\u0027 } },\n  \u00277\u0027: { inputs: { samples: [\u00276\u0027, 0], vae: [\u00271\u0027, 2] }, class_type: \u0027VAEDecode\u0027, _meta: { title: \u0027VAEDecode\u0027 } },\n  \u00278\u0027: { inputs: { filename_prefix: prefix, images: [\u00277\u0027, 0] }, class_type: \u0027SaveImage\u0027, _meta: { title: \u0027SaveImage\u0027 } },\n});\nconst sceneType = input.scene_type in sceneTemplates.mood_board ? input.scene_type : \u0027outdoor\u0027;\nconst values = {\n  scene_description: input.scene_description,\n  character_description: input.character_description,\n  scene_archetype: input.scene_archetype,\n  philosophy_note: input.philosophy_note,\n  key_prop: input.key_prop,\n  emotional_hint: input.emotional_hint,\n  key_silence_sec: input.key_silence_sec,\n};\nconst stageSeedOffsets = { mood_board: 11, character_sheet: 22, background: 33, sketch: 44, full_render: 55 };\nlet label;\nlet promptPreview;\nlet prompt;\nif (stage === \u0027mood_board\u0027) {\n  label = \u0027Mood Board\u0027;\n  promptPreview = fillTemplate(sceneTemplates.mood_board[sceneType], values);\n  prompt = buildPrompt(promptPreview, input.negative_prompt, 1024, 768, 25, 7.0, \u0027dpmpp_2m\u0027, \u0027karras\u0027, \u0027mood_\u0027 + input.scene_id, 0.85, Number(input.seed_base) + stageSeedOffsets[stage]);\n} else if (stage === \u0027character_sheet\u0027) {\n  label = \u0027Character Sheet\u0027;\n  promptPreview = \u0027Studio Ghibli character sheet, \u0027 + input.character_description + \u0027, visual anchor prop \u0027 + input.key_prop + \u0027, front view, side view, full body, facial expressions, white background, clean linework, model sheet, reference sheet, turnaround\u0027;\n  prompt = buildPrompt(promptPreview, \u0027background, scenery, multiple characters, blurry, low quality, text, watermark\u0027, 1536, 1024, 30, 7.0, \u0027dpmpp_2m\u0027, \u0027karras\u0027, \u0027character_sheet_\u0027 + input.scene_id, 0.85, Number(input.seed_base) + stageSeedOffsets[stage]);\n} else if (stage === \u0027background\u0027) {\n  label = \u0027Background Concept\u0027;\n  promptPreview = fillTemplate(sceneTemplates.background[sceneType], values);\n  prompt = buildPrompt(promptPreview, \u00273d, realistic, photograph, horror, nsfw, low quality, blurry, text, watermark, deformed, character\u0027, 1536, 1024, 30, 7.0, \u0027dpmpp_2m\u0027, \u0027karras\u0027, \u0027bg_\u0027 + input.scene_id, 0.85, Number(input.seed_base) + stageSeedOffsets[stage]);\n} else if (stage === \u0027sketch\u0027) {\n  label = \u0027Sketch Storyboard\u0027;\n  promptPreview = fillTemplate(sceneTemplates.sketch[sceneType], values);\n  prompt = buildPrompt(promptPreview, \u0027detailed, colored, realistic, photograph, shading, text, watermark\u0027, 512, 768, 8, 3.0, \u0027euler_ancestral\u0027, \u0027normal\u0027, \u0027sketch_\u0027 + input.scene_id, 0.3, Number(input.seed_base) + stageSeedOffsets[stage]);\n} else if (stage === \u0027full_render\u0027) {\n  label = \u0027Full Render\u0027;\n  promptPreview = \u0027Studio Ghibli anime style, \u0027 + input.scene_description + \u0027, \u0027 + input.character_description + \u0027, \u0027 + input.camera_angle + \u0027, \u0027 + input.lighting + \u0027, scene archetype \u0027 + input.scene_archetype + \u0027, philosophy note \u0027 + input.philosophy_note + \u0027, key prop \u0027 + input.key_prop + \u0027, emotional tone \u0027 + input.emotional_hint + \u0027, masterpiece quality, detailed background, hand-painted feel, pastel warm tones\u0027;\n  prompt = buildPrompt(promptPreview, input.negative_prompt, 1024, 1536, 30, 7.0, \u0027dpmpp_2m\u0027, \u0027karras\u0027, \u0027panel_\u0027 + input.scene_id, 0.85, Number(input.seed_base) + stageSeedOffsets[stage]);\n} else {\n  throw new Error(\u0027Unsupported stage: \u0027 + stage);\n}\nconst queueResponse = await fetch(input.comfyui_base_url + \u0027/prompt\u0027, {\n  method: \u0027POST\u0027,\n  headers: { \u0027Content-Type\u0027: \u0027application/json\u0027 },\n  body: JSON.stringify({ client_id: \u002722b-studio\u0027, prompt }),\n});\nif (!queueResponse.ok) {\n  throw new Error(\u0027ComfyUI prompt queue failed for stage \u0027 + stage + \u0027 with status \u0027 + queueResponse.status);\n}\nconst queued = await queueResponse.json();\nlet asset = null;\nfor (let attempt = 0; attempt \u003c 18; attempt++) {\n  await sleep(5000);\n  const historyResponse = await fetch(input.comfyui_base_url + \u0027/history/\u0027 + queued.prompt_id);\n  if (!historyResponse.ok) {\n    continue;\n  }\n  const history = await historyResponse.json();\n  const historyEntry = history?.[queued.prompt_id] ?? Object.values(history || {}).find((entry) =\u003e entry \u0026\u0026 entry.outputs);\n  if (!historyEntry || !historyEntry.outputs) {\n    continue;\n  }\n  for (const output of Object.values(historyEntry.outputs)) {\n    if (!output || !Array.isArray(output.images) || output.images.length === 0) {\n      continue;\n    }\n    const image = output.images[0];\n    const query = new URLSearchParams({ filename: image.filename, type: image.type || \u0027output\u0027 });\n    if (image.subfolder) query.set(\u0027subfolder\u0027, image.subfolder);\n    asset = {\n      asset_filename: image.filename,\n      asset_subfolder: image.subfolder || \u0027\u0027,\n      asset_type: image.type || \u0027output\u0027,\n      asset_url: input.comfyui_base_url + \u0027/view?\u0027 + query.toString(),\n    };\n    break;\n  }\n  if (asset) {\n    break;\n  }\n}\nif (!asset) {\n  throw new Error(\u0027No image output found in ComfyUI history for stage \u0027 + stage + \u0027 and prompt \u0027 + queued.prompt_id);\n}\nconst currentStageAttempt = input.current_stage === stage ? Number(input.current_stage_attempt || 0) + 1 : 1;\nreturn [{\n  json: {\n    ...input,\n    current_stage: stage,\n    current_stage_label: label,\n    current_stage_attempt: currentStageAttempt,\n    prompt_id: queued.prompt_id,\n    prompt_preview: promptPreview,\n    review_prompt_preview: promptPreview,\n    ...asset,\n  },\n}];"
+                                     },
+                      "id":  "render-current-stage",
+                      "name":  "Render Current Stage",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -1020,
+                                       260
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "review-stage",
+                                                                                     "name":  "review_stage",
+                                                                                     "value":  "={{ $json.current_stage }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "review-asset-url",
+                                                                                     "name":  "review_asset_url",
+                                                                                     "value":  "={{ $json.asset_url }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "review-resume-url",
+                                                                                     "name":  "review_resume_url",
+                                                                                     "value":  "={{ $execution.resumeUrl }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "review-instructions",
+                                                                                     "name":  "review_instructions",
+                                                                                     "value":  "={{ \u0027POST JSON to \u0027 + $execution.resumeUrl + \u0027 with decision=approve or reject and optional feedback.\u0027 }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "review-prompt-preview",
+                                                                                     "name":  "review_prompt_preview",
+                                                                                     "value":  "={{ $json.prompt_preview }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "review-scene-archetype",
+                                                                                     "name":  "review_scene_archetype",
+                                                                                     "value":  "={{ $json.scene_archetype }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "review-philosophy-note",
+                                                                                     "name":  "review_philosophy_note",
+                                                                                     "value":  "={{ $json.philosophy_note }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "review-key-prop",
+                                                                                     "name":  "review_key_prop",
+                                                                                     "value":  "={{ $json.key_prop }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "review-emotional-hint",
+                                                                                     "name":  "review_emotional_hint",
+                                                                                     "value":  "={{ $json.emotional_hint }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "review-key-silence-sec",
+                                                                                     "name":  "review_key_silence_sec",
+                                                                                     "value":  "={{ $json.key_silence_sec }}",
+                                                                                     "type":  "number"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "prepare-review-package",
+                      "name":  "Prepare Review Package",
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       -780,
+                                       260
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "resume":  "webhook",
+                                         "httpMethod":  "POST",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wait-for-review",
+                      "name":  "Wait For Review",
+                      "type":  "n8n-nodes-base.wait",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       -540,
+                                       260
+                                   ],
+                      "webhookId":  "b303f2d9-7c4d-470b-86f4-c81f1f5a55d8"
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const input = $input.first().json; const body = input.body || {}; const query = input.query || {}; const directDecision = input.decision || null; const decision = String(body.decision || query.decision || directDecision || \u0027\u0027).trim().toLowerCase(); if (!decision) { throw new Error(\u0027Missing review decision. Use approve or reject.\u0027); } if (![\u0027approve\u0027, \u0027reject\u0027].includes(decision)) { throw new Error(\u0027Unsupported review decision: \u0027 + decision); } const feedback = String(body.feedback || query.feedback || input.feedback || \u0027\u0027).trim(); return [{ json: { ...input, review_decision: decision, review_feedback: feedback, review_approved: decision === \u0027approve\u0027 } }];"
+                                     },
+                      "id":  "parse-review-decision",
+                      "name":  "Parse Review Decision",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -300,
+                                       260
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "boolean":  [
+                                                                            {
+                                                                                "value1":  "={{ $json.review_approved }}",
+                                                                                "operation":  "isTrue"
+                                                                            }
+                                                                        ]
+                                                        }
+                                     },
+                      "id":  "review-approved",
+                      "name":  "Review Approved?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -60,
+                                       260
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const input = $input.first().json; const approvedStages = Array.isArray(input.approved_stages) ? input.approved_stages : []; const next = { ...input, stage_index: Number(input.stage_index) + 1, approved_stages: [...approvedStages, { stage: input.current_stage, label: input.current_stage_label, asset_url: input.asset_url, asset_filename: input.asset_filename, prompt_id: input.prompt_id, prompt_preview: input.prompt_preview, approved_at: new Date().toISOString(), feedback: input.review_feedback || \u0027\u0027 }], last_rejection: null, current_stage_attempt: 0 }; next[input.current_stage + \u0027_asset_url\u0027] = input.asset_url; return [{ json: next }];"
+                                     },
+                      "id":  "advance-stage",
+                      "name":  "Advance Stage",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       180,
+                                       160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const input = $input.first().json; const retryCounts = { ...(input.retry_counts || {}) }; retryCounts[input.current_stage] = (retryCounts[input.current_stage] || 0) + 1; return [{ json: { ...input, retry_counts: retryCounts, last_rejection: { stage: input.current_stage, feedback: input.review_feedback || \u0027\u0027, rejected_at: new Date().toISOString() } } }];"
+                                     },
+                      "id":  "retry-same-stage",
+                      "name":  "Retry Same Stage",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       180,
+                                       360
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "boolean":  [
+                                                                            {
+                                                                                "value1":  "={{ $json.stage_index \u003c $json.stages.length }}",
+                                                                                "operation":  "isTrue"
+                                                                            }
+                                                                        ]
+                                                        }
+                                     },
+                      "id":  "more-stages",
+                      "name":  "More Stages?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2,
+                      "position":  [
+                                       420,
+                                       260
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const input = $input.first().json; let mediaforgeAvailable = false; let mediaforgeStatusCode = null; let mediaforgeError = null; try { const response = await fetch(input.mediaforge_dashboard_url); mediaforgeStatusCode = response.status; mediaforgeAvailable = response.ok; } catch (error) { mediaforgeError = error.message; } return [{ json: { ...input, mediaforge_available: mediaforgeAvailable, mediaforge_status_code: mediaforgeStatusCode, mediaforge_error: mediaforgeError } }];"
+                                     },
+                      "id":  "check-mediaforge-dashboard",
+                      "name":  "Check MediaForge Dashboard",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       660,
+                                       260
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const input = $input.first().json;\nreturn [{\n  json: {\n    status: \u0027ready_for_mediaforge_handoff\u0027,\n    studio_id: input.studio_id,\n    project_id: input.project_id,\n    scene_id: input.scene_id,\n    scene_archetype: input.scene_archetype,\n    philosophy_note: input.philosophy_note,\n    key_prop: input.key_prop,\n    key_silence_sec: input.key_silence_sec,\n    emotional_texture: input.emotional_texture,\n    narrative_checks: input.narrative_checks,\n    approved_stage_count: Array.isArray(input.approved_stages) ? input.approved_stages.length : 0,\n    approved_stages: input.approved_stages || [],\n    mediaforge_available: input.mediaforge_available,\n    mediaforge_status_code: input.mediaforge_status_code,\n    mediaforge_error: input.mediaforge_error,\n    next_action: input.mediaforge_available\n      ? \u0027Send approved stills and the narrative payload to MediaForge or OpenClaw for animation, assembly, and final review.\u0027\n      : \u0027Start MediaForge before animation handoff. Approved stills and the narrative payload are ready.\u0027,\n    notes: [\n      \u002722b-studio remains the Ghibli-only orchestrator for the current MVP.\u0027,\n      \u0027Shorts-engine owns the narrative payload and 22b-studio consumes it without becoming a scenario engine.\u0027,\n      \u0027Each image stage still requires explicit human approval before the pipeline advances.\u0027,\n    ],\n  },\n}];"
+                                     },
+                      "id":  "final-summary",
+                      "name":  "Final Summary",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       900,
+                                       260
+                                   ]
+                  }
+              ],
+    "connections":  {
+                        "Manual Trigger":  {
+                                               "main":  [
+                                                            [
+                                                                {
+                                                                    "node":  "Initialize Pipeline Context",
+                                                                    "type":  "main",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                           },
+                        "Initialize Pipeline Context":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "Validate Backends",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "Validate Backends":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "Render Current Stage",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "Render Current Stage":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Prepare Review Package",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Prepare Review Package":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Wait For Review",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Wait For Review":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Parse Review Decision",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Parse Review Decision":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "Review Approved?",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  },
+                        "Review Approved?":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Advance Stage",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ],
+                                                              [
+                                                                  {
+                                                                      "node":  "Retry Same Stage",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Advance Stage":  {
+                                              "main":  [
+                                                           [
+                                                               {
+                                                                   "node":  "More Stages?",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                          },
+                        "Retry Same Stage":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "More Stages?",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "More Stages?":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Render Current Stage",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ],
+                                                          [
+                                                              {
+                                                                  "node":  "Check MediaForge Dashboard",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "Check MediaForge Dashboard":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "Final Summary",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       }
+                    },
+    "pinData":  {
+
+                },
+    "meta":  {
+                 "templateCredsSetupCompleted":  false,
+                 "description":  "Safe-mode Ghibli MVP pipeline that consumes a Shorts-engine narrative payload and requires human approval after every major image stage."
+             },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1"
+                 },
+    "versionId":  "2cc7f53a-1c3c-4ffb-bf1e-8d7b2a8208e7",
+    "tags":  [
+
+             ],
+    "id":  "f77a4053-e7e8-4474-af9a-8c8bb0a745f6"
 }
+

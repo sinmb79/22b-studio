@@ -2,7 +2,7 @@
   "style": "ghibli",
   "scene_types": {
     "indoor": {
-      "positive": "Studio Ghibli anime style, {scene_description}, warm interior lighting, soft watercolor textures, detailed background, Hayao Miyazaki art direction, hand-painted feel, pastel warm tones, masterpiece quality, {character_description}",
+      "positive": "Studio Ghibli anime style, {scene_description}, {scene_archetype}, {philosophy_note}, warm interior lighting, {emotional_hint}, key prop {key_prop}, soft watercolor textures, detailed background, Hayao Miyazaki art direction, hand-painted feel, pastel warm tones, masterpiece quality, {character_description}",
       "negative": "3d, realistic, photograph, dark, horror, nsfw, low quality, blurry, text, watermark, deformed",
       "params": {
         "steps": 30,
@@ -16,7 +16,7 @@
       "test_score": null
     },
     "outdoor": {
-      "positive": "Studio Ghibli anime style, {scene_description}, natural sunlight, lush greenery, expansive sky with detailed clouds, Miyazaki landscape, watercolor texture, {character_description}",
+      "positive": "Studio Ghibli anime style, {scene_description}, {scene_archetype}, {philosophy_note}, natural sunlight, lush greenery, expansive sky with detailed clouds, {emotional_hint}, key prop {key_prop}, Miyazaki landscape, watercolor texture, {character_description}",
       "negative": "3d, realistic, photograph, dark, horror, nsfw, low quality, blurry, text, watermark, deformed",
       "params": {
         "steps": 30,
@@ -30,7 +30,7 @@
       "test_score": null
     },
     "closeup": {
-      "positive": "Studio Ghibli anime style, close-up shot, {scene_description}, expressive face, painterly detail, soft watercolor shading, {character_description}",
+      "positive": "Studio Ghibli anime style, close-up shot, {scene_description}, {scene_archetype}, {philosophy_note}, expressive face, {emotional_hint}, key prop {key_prop}, painterly detail, soft watercolor shading, {character_description}",
       "negative": "3d, realistic, photograph, dark, horror, nsfw, low quality, blurry, text, watermark, deformed",
       "params": {
         "steps": 30,
@@ -44,7 +44,7 @@
       "test_score": null
     },
     "wide": {
-      "positive": "Studio Ghibli anime style, wide shot, {scene_description}, large scenic composition, layered depth, painterly environment, {character_description}",
+      "positive": "Studio Ghibli anime style, wide shot, {scene_description}, {scene_archetype}, {philosophy_note}, large scenic composition, layered depth, {emotional_hint}, key prop {key_prop}, painterly environment, {character_description}",
       "negative": "3d, realistic, photograph, dark, horror, nsfw, low quality, blurry, text, watermark, deformed",
       "params": {
         "steps": 30,
@@ -58,7 +58,7 @@
       "test_score": null
     },
     "action": {
-      "positive": "Studio Ghibli anime style, dynamic action scene, {scene_description}, strong motion, cinematic composition, hand-painted look, {character_description}",
+      "positive": "Studio Ghibli anime style, dynamic action scene, {scene_description}, {scene_archetype}, {philosophy_note}, strong motion, {emotional_hint}, key prop {key_prop}, cinematic composition, hand-painted look, {character_description}",
       "negative": "3d, realistic, photograph, dark, horror, nsfw, low quality, blurry, text, watermark, deformed",
       "params": {
         "steps": 30,
