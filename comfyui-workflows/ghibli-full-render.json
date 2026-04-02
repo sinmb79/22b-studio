@@ -1,13 +1,171 @@
 {
-  "last_node_id": 0,
-  "last_link_id": 0,
-  "nodes": [],
-  "links": [],
-  "groups": [],
-  "config": {},
-  "extra": {
-    "name": "ghibli-full-render",
-    "placeholder": true,
-    "description": "ComfyUI workflow placeholder for full panel rendering."
+  "description": "22B Studio MVP full render workflow for /api/prompt. Uses Ghibli LoRA and optional IP-Adapter character reference placeholders for final panel generation.",
+  "endpoint": "http://localhost:8188/api/prompt",
+  "client_id": "22b-studio",
+  "prompt": {
+    "1": {
+      "inputs": {
+        "ckpt_name": "animagineXL_v31.safetensors"
+      },
+      "class_type": "CheckpointLoaderSimple",
+      "_meta": {
+        "title": "CheckpointLoader"
+      }
+    },
+    "2": {
+      "inputs": {
+        "lora_name": "ghibli-style.safetensors",
+        "strength_model": 0.85,
+        "strength_clip": 0.85,
+        "model": [
+          "1",
+          0
+        ],
+        "clip": [
+          "1",
+          1
+        ]
+      },
+      "class_type": "LoraLoader",
+      "_meta": {
+        "title": "LoraLoader"
+      }
+    },
+    "3": {
+      "inputs": {
+        "text": "Studio Ghibli anime style, {{scene_description}}, {{character_description}}, {{camera_angle}}, {{lighting}}, masterpiece quality, detailed background, hand-painted feel, pastel warm tones",
+        "clip": [
+          "2",
+          1
+        ]
+      },
+      "class_type": "CLIPTextEncode",
+      "_meta": {
+        "title": "CLIPTextEncode Positive"
+      }
+    },
+    "4": {
+      "inputs": {
+        "text": "3d, realistic, photograph, dark, horror, nsfw, low quality, blurry, text, watermark, deformed",
+        "clip": [
+          "2",
+          1
+        ]
+      },
+      "class_type": "CLIPTextEncode",
+      "_meta": {
+        "title": "CLIPTextEncode Negative"
+      }
+    },
+    "5": {
+      "inputs": {
+        "width": 1024,
+        "height": 1536,
+        "batch_size": 1
+      },
+      "class_type": "EmptyLatentImage",
+      "_meta": {
+        "title": "EmptyLatentImage"
+      }
+    },
+    "6": {
+      "inputs": {
+        "image": "{{character_sheet_path}}",
+        "upload": "image"
+      },
+      "class_type": "LoadImage",
+      "_meta": {
+        "title": "LoadImage Character Sheet"
+      }
+    },
+    "7": {
+      "inputs": {
+        "ipadapter_file": "ip-adapter_sdxl.safetensors"
+      },
+      "class_type": "IPAdapterLoader",
+      "_meta": {
+        "title": "IPAdapterLoader"
+      }
+    },
+    "8": {
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "ipadapter": [
+          "7",
+          0
+        ],
+        "image": [
+          "6",
+          0
+        ],
+        "weight": "{{ipadapter_weight}}"
+      },
+      "class_type": "IPAdapterApply",
+      "_meta": {
+        "title": "IPAdapterApply"
+      }
+    },
+    "9": {
+      "inputs": {
+        "seed": "{{seed}}",
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler_name": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1,
+        "model": [
+          "8",
+          0
+        ],
+        "positive": [
+          "3",
+          0
+        ],
+        "negative": [
+          "4",
+          0
+        ],
+        "latent_image": [
+          "5",
+          0
+        ]
+      },
+      "class_type": "KSampler",
+      "_meta": {
+        "title": "KSampler"
+      }
+    },
+    "10": {
+      "inputs": {
+        "samples": [
+          "9",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      },
+      "class_type": "VAEDecode",
+      "_meta": {
+        "title": "VAEDecode"
+      }
+    },
+    "11": {
+      "inputs": {
+        "filename_prefix": "panel_{{scene_id}}",
+        "images": [
+          "10",
+          0
+        ]
+      },
+      "class_type": "SaveImage",
+      "_meta": {
+        "title": "SaveImage"
+      }
+    }
   }
 }

@@ -1,13 +1,131 @@
 {
-  "last_node_id": 0,
-  "last_link_id": 0,
-  "nodes": [],
-  "links": [],
-  "groups": [],
-  "config": {},
-  "extra": {
-    "name": "ghibli-sketch",
-    "placeholder": true,
-    "description": "ComfyUI workflow placeholder for low-cost storyboard sketch generation."
+  "description": "22B Studio MVP sketch workflow for /api/prompt. Fast low-cost Ghibli composition check with n8n-replaced placeholders.",
+  "endpoint": "http://localhost:8188/api/prompt",
+  "client_id": "22b-studio",
+  "prompt": {
+    "1": {
+      "inputs": {
+        "ckpt_name": "animagineXL_v31.safetensors"
+      },
+      "class_type": "CheckpointLoaderSimple",
+      "_meta": {
+        "title": "CheckpointLoader"
+      }
+    },
+    "2": {
+      "inputs": {
+        "lora_name": "ghibli-style.safetensors",
+        "strength_model": 0.3,
+        "strength_clip": 0.3,
+        "model": [
+          "1",
+          0
+        ],
+        "clip": [
+          "1",
+          1
+        ]
+      },
+      "class_type": "LoraLoader",
+      "_meta": {
+        "title": "LoraLoader"
+      }
+    },
+    "3": {
+      "inputs": {
+        "text": "{{positive_prompt}}",
+        "clip": [
+          "2",
+          1
+        ]
+      },
+      "class_type": "CLIPTextEncode",
+      "_meta": {
+        "title": "CLIPTextEncode Positive"
+      }
+    },
+    "4": {
+      "inputs": {
+        "text": "{{negative_prompt}}",
+        "clip": [
+          "2",
+          1
+        ]
+      },
+      "class_type": "CLIPTextEncode",
+      "_meta": {
+        "title": "CLIPTextEncode Negative"
+      }
+    },
+    "5": {
+      "inputs": {
+        "width": 512,
+        "height": 768,
+        "batch_size": 1
+      },
+      "class_type": "EmptyLatentImage",
+      "_meta": {
+        "title": "EmptyLatentImage"
+      }
+    },
+    "6": {
+      "inputs": {
+        "seed": "{{seed}}",
+        "steps": 8,
+        "cfg": 3.0,
+        "sampler_name": "euler_ancestral",
+        "scheduler": "normal",
+        "denoise": 1,
+        "model": [
+          "2",
+          0
+        ],
+        "positive": [
+          "3",
+          0
+        ],
+        "negative": [
+          "4",
+          0
+        ],
+        "latent_image": [
+          "5",
+          0
+        ]
+      },
+      "class_type": "KSampler",
+      "_meta": {
+        "title": "KSampler"
+      }
+    },
+    "7": {
+      "inputs": {
+        "samples": [
+          "6",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      },
+      "class_type": "VAEDecode",
+      "_meta": {
+        "title": "VAEDecode"
+      }
+    },
+    "8": {
+      "inputs": {
+        "filename_prefix": "sketch_{{scene_id}}",
+        "images": [
+          "7",
+          0
+        ]
+      },
+      "class_type": "SaveImage",
+      "_meta": {
+        "title": "SaveImage"
+      }
+    }
   }
 }
