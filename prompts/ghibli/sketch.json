@@ -2,7 +2,7 @@
   "style": "ghibli",
   "scene_types": {
     "indoor": {
-      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, clear composition, gesture-focused pose, {character_description}",
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, clear composition, key prop {key_prop}, hold for {key_silence_sec} seconds, gesture-focused pose, {character_description}",
       "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
       "params": {
         "steps": 8,
@@ -14,7 +14,7 @@
       "test_score": null
     },
     "outdoor": {
-      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, readable landscape, gesture-focused pose, {character_description}",
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, readable landscape, key prop {key_prop}, hold for {key_silence_sec} seconds, gesture-focused pose, {character_description}",
       "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
       "params": {
         "steps": 8,
@@ -26,7 +26,7 @@
       "test_score": null
     },
     "closeup": {
-      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, expressive close-up, clean lines, {character_description}",
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, expressive close-up, key prop {key_prop}, hold for {key_silence_sec} seconds, clean lines, {character_description}",
       "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
       "params": {
         "steps": 8,
@@ -38,7 +38,7 @@
       "test_score": null
     },
     "wide": {
-      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, wide shot, environment readability, {character_description}",
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, wide shot, key prop {key_prop}, hold for {key_silence_sec} seconds, environment readability, {character_description}",
       "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
       "params": {
         "steps": 8,
@@ -50,7 +50,7 @@
       "test_score": null
     },
     "action": {
-      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, dynamic pose, strong motion direction, {character_description}",
+      "positive": "simple storyboard sketch, Studio Ghibli layout, {scene_description}, {scene_archetype}, {philosophy_note}, dynamic pose, key prop {key_prop}, hold for {key_silence_sec} seconds, strong motion direction, {character_description}",
       "negative": "detailed, colored, realistic, photograph, shading, text, watermark",
       "params": {
         "steps": 8,
